@@ -37,10 +37,15 @@ export default function App() {
     }
   };
 
+  // Using fisher-yates shuffle algorithm
   const shufflePokemonData = () => {
-    const shuffledPokemonData = [...pokemonData];
-    shuffledPokemonData.sort(() => 0.5 - Math.random());
-    setPokemonData(shuffledPokemonData);
+    const shuffled = [...pokemonData];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    setPokemonData(shuffled);
     setScore(score + 1);
   };
 
@@ -102,3 +107,10 @@ export default function App() {
 //   setChosenPokemons([]);
 //   setScore(0);
 // }
+
+// const shufflePokemonData = () => {
+//   const shuffledPokemonData = [...pokemonData];
+//   shuffledPokemonData.sort(() => 0.5 - Math.random());
+//   setPokemonData(shuffledPokemonData);
+//   setScore(score + 1);
+// };
