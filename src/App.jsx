@@ -5,13 +5,18 @@ export default function App() {
   const [score, setScore] = useState(0);
   const [pokemonData, setPokemonData] = useState([]);
   const [chosenPokemons, setChosenPokemons] = useState([]);
-  const [bestScore, setBestScore] = useState([0]);
-  
+  const [bestScore, setBestScore] = useState(0);
+
+  const updateBestScore = () => {
+    if (score > bestScore) {
+      setBestScore(score);
+    }
+  };
 
   const fetchPokemonData = async () => {
     try {
       const res = await fetch(
-        "https://pokeapi.co/api/v2/pokemon?limit=18&offset=21"
+        "https://pokeapi.co/api/v2/pokemon?limit=18&offset=20"
       );
       const data = await res.json();
       // Fetch details for each Pokémon to get the image
@@ -46,9 +51,11 @@ export default function App() {
   const onClickHandler = (pokemonName) => {
     if (chosenPokemons.includes(pokemonName)) {
       // Duplicate clicked, reset game
-      console.log("Resetting game!");
+      // console.log("Resetting game!");
       setChosenPokemons([]);
+      shufflePokemonData();
       setScore(0);
+      updateBestScore();
     } else {
       // Unique click, update state and shuffle
       setChosenPokemons([...chosenPokemons, pokemonName]);
@@ -58,10 +65,20 @@ export default function App() {
 
   return (
     <div className="w-full min-h-screen bg-yellow-400">
-      <p>Score {score}</p>
-      <p>Best Score {bestScore[bestScore.length-1]}</p>
-      <h1 className="text-4xl font-bold pt-[1rem] pl-6">Pokemon Memory Game</h1>
-      <div className="pokemon-container flex flex-wrap items-center justify-center mt-[5rem]">
+      <div className="hero flex items-center justify-between">
+        <h1 className="text-4xl font-bold pt-[1rem] pl-6">
+          Pokemon Memory Game
+        </h1>
+        <div className="scores pt-[1rem] pr-6 font-bold">
+          <p>Score {score}</p>
+          <p>Best Score {bestScore}</p>
+        </div>
+      </div>
+      <p className="font-bold pl-6 pt-4">
+        Get points by clicking on an image but don't click on any more than
+        once!
+      </p>
+      <div className="pokemon-container flex flex-wrap items-center justify-center mt-[3rem]">
         {pokemonData.map((pokemon) => (
           <div className="w-1/6 p-2" key={pokemon.name}>
             <Card
